@@ -1,0 +1,27 @@
+Optimizing 
+Output folder: ./output/1fc2d024-f [20/08 14:50:40]
+Tensorboard not available: not logging progress [20/08 14:50:40]
+------------LLFF HOLD------------- [20/08 14:50:40]
+Reading camera 1/72Reading camera 2/72Reading camera 3/72Reading camera 4/72Reading camera 5/72Reading camera 6/72Reading camera 7/72Reading camera 8/72Reading camera 9/72Reading camera 10/72Reading camera 11/72Reading camera 12/72Reading camera 13/72Reading camera 14/72Reading camera 15/72Reading camera 16/72Reading camera 17/72Reading camera 18/72Reading camera 19/72Reading camera 20/72Reading camera 21/72Reading camera 22/72Reading camera 23/72Reading camera 24/72Reading camera 25/72Reading camera 26/72Reading camera 27/72Reading camera 28/72Reading camera 29/72Reading camera 30/72Reading camera 31/72Reading camera 32/72Reading camera 33/72Reading camera 34/72Reading camera 35/72Reading camera 36/72Reading camera 37/72Reading camera 38/72Reading camera 39/72Reading camera 40/72Reading camera 41/72Reading camera 42/72Reading camera 43/72Reading camera 44/72Reading camera 45/72Reading camera 46/72Reading camera 47/72Reading camera 48/72Reading camera 49/72Reading camera 50/72Reading camera 51/72Reading camera 52/72Reading camera 53/72Reading camera 54/72Reading camera 55/72Reading camera 56/72Reading camera 57/72Reading camera 58/72Reading camera 59/72Reading camera 60/72Reading camera 61/72Reading camera 62/72Reading camera 63/72Reading camera 64/72Reading camera 65/72Reading camera 66/72Reading camera 67/72Reading camera 68/72Reading camera 69/72Reading camera 70/72Reading camera 71/72Reading camera 72/72 [20/08 14:50:40]
+Converting point3d.bin to .ply, will happen only the first time you open the scene. [20/08 14:50:40]
+Loading Training Cameras [20/08 14:50:40]
+[ INFO ] Encountered quite large input images (>1.6K pixels width), rescaling to 1.6K.
+ If this is not desired, please explicitly specify '--resolution/-r' as 1 [20/08 14:50:40]
+Loading Test Cameras [20/08 14:50:46]
+Number of points at initialisation :  11818 [20/08 14:50:47]
+
+[ITER 7000] Evaluating test: L1 0.08397937441865602 PSNR 21.219778484768337 [20/08 14:55:54]
+
+[ITER 7000] Evaluating train: L1 0.020152765698730948 PSNR 29.936204528808595 [20/08 14:55:54]
+
+[ITER 7000] Saving Gaussians [20/08 14:55:54]
+
+[ITER 30000] Evaluating test: L1 0.08199068303737375 PSNR 21.60331641303168 [20/08 15:20:42]
+
+[ITER 30000] Evaluating train: L1 0.011026515811681748 PSNR 35.793425750732425 [20/08 15:20:42]
+
+[ITER 30000] Saving Gaussians [20/08 15:20:42]
+
+[ITER 30000] Saving Checkpoint [20/08 15:20:44]
+
+Training complete. [20/08 15:20:45]

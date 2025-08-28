@@ -37,7 +37,12 @@ if not args.skip_matching:
         --image_path " + args.source_path + "/input \
         --ImageReader.single_camera 1 \
         --ImageReader.camera_model " + args.camera + " \
-        --SiftExtraction.use_gpu " + str(use_gpu)
+        --SiftExtraction.use_gpu " + str(use_gpu) + " \
+        --SiftExtraction.max_num_features 8192 \
+        --SiftExtraction.peak_threshold 0.004 \
+        --SiftExtraction.edge_threshold 5.0 \
+        --SiftExtraction.max_num_orientations 2 \
+        --SiftExtraction.upright 0"
     exit_code = os.system(feat_extracton_cmd)
     if exit_code != 0:
         logging.error(f"Feature extraction failed with code {exit_code}. Exiting.")
@@ -46,7 +51,11 @@ if not args.skip_matching:
     ## Feature matching
     feat_matching_cmd = colmap_command + " exhaustive_matcher \
         --database_path " + args.source_path + "/distorted/database.db \
-        --SiftMatching.use_gpu " + str(use_gpu)
+        --SiftMatching.use_gpu " + str(use_gpu) + " \
+        --SiftMatching.max_ratio 0.8 \
+        --SiftMatching.max_distance 0.7 \
+        --SiftMatching.cross_check 1 \
+        --SiftMatching.max_num_matches 8192"
     exit_code = os.system(feat_matching_cmd)
     if exit_code != 0:
         logging.error(f"Feature matching failed with code {exit_code}. Exiting.")
@@ -59,7 +68,21 @@ if not args.skip_matching:
         --database_path " + args.source_path + "/distorted/database.db \
         --image_path "  + args.source_path + "/input \
         --output_path "  + args.source_path + "/distorted/sparse \
-        --Mapper.ba_global_function_tolerance=0.000001")
+        --Mapper.ba_global_function_tolerance=0.001 \
+        --Mapper.min_num_matches=3 \
+        --Mapper.init_min_num_inliers=15 \
+        --Mapper.abs_pose_min_num_inliers=5 \
+        --Mapper.abs_pose_min_inlier_ratio=0.1 \
+        --Mapper.ba_local_max_num_iterations=15 \
+        --Mapper.ba_global_max_num_iterations=30 \
+        --Mapper.min_focal_length_ratio=0.01 \
+        --Mapper.max_focal_length_ratio=10 \
+        --Mapper.max_extra_param=1.0 \
+        --Mapper.init_max_error=4.0 \
+        --Mapper.init_max_forward_motion=0.95 \
+        --Mapper.init_min_tri_angle=16.0 \
+        --Mapper.multiple_models=0 \
+        --Mapper.extract_colors=1")
     exit_code = os.system(mapper_cmd)
     if exit_code != 0:
         logging.error(f"Mapper failed with code {exit_code}. Exiting.")
