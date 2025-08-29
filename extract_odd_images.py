@@ -77,46 +77,31 @@ def extract_odd_images(source_dir, output_dir=None, copy_files=True):
         print(f"  {img} (序号: {number})")
     
     if copy_files and (odd_images or even_images):
-        # 检查是否为同目录处理（源目录和输出目录相同）
-        if output_dir and Path(output_dir).resolve() == source_path.resolve():
-            # 同目录处理：保留奇数图片，将偶数图片移动到save目录
-            save_path = source_path / "save"
-            save_path.mkdir(parents=True, exist_ok=True)
-            
-            print(f"\n正在将偶数图片移动到 {save_path}...")
-            for filename in even_images:
-                src_file = source_path / filename
-                dst_file = save_path / filename
-                shutil.move(str(src_file), str(dst_file))
-                print(f"  已移动: {filename}")
-            
-            print(f"\n完成！保留了 {len(odd_images)} 个奇数图片，移动了 {len(even_images)} 个偶数图片到save目录")
+        # 确定偶数图片的保存目录
+        if output_dir is None:
+            even_save_path = source_path / "save"
         else:
-            # 不同目录处理：复制奇数图片到输出目录
-            if output_dir is None:
-                output_path = source_path / "odd_images"
-            else:
-                output_path = Path(output_dir)
-            
-            # 创建输出目录
-            output_path.mkdir(parents=True, exist_ok=True)
-            
-            # 复制文件
-            print(f"\n正在复制奇数图片到 {output_path}...")
-            for filename in odd_images:
-                src_file = source_path / filename
-                dst_file = output_path / filename
-                shutil.copy2(src_file, dst_file)
-                print(f"  已复制: {filename}")
-            
-            print(f"\n完成！共复制了 {len(odd_images)} 个奇数图片到 {output_path}")
+            even_save_path = Path(output_dir)
+        
+        # 创建偶数图片保存目录
+        even_save_path.mkdir(parents=True, exist_ok=True)
+        
+        # 移动偶数图片到指定目录
+        print(f"\n正在将偶数图片移动到 {even_save_path}...")
+        for filename in even_images:
+            src_file = source_path / filename
+            dst_file = even_save_path / filename
+            shutil.move(str(src_file), str(dst_file))
+            print(f"  已移动: {filename}")
+        
+        print(f"\n完成！保留了 {len(odd_images)} 个奇数图片在源目录，移动了 {len(even_images)} 个偶数图片到 {even_save_path}")
     
     return odd_images
 
 def main():
     parser = argparse.ArgumentParser(description='从指定目录中提取奇数序号的图片文件')
     parser.add_argument('source_dir', help='源图片目录路径')
-    parser.add_argument('-o', '--output', help='输出目录路径（可选）')
+    parser.add_argument('-o', '--output', help='偶数序号图片保存目录路径（可选，默认为源目录下的save子目录）')
     parser.add_argument('--list-only', action='store_true', help='只列出文件名，不复制文件')
     
     args = parser.parse_args()

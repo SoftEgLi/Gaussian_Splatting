@@ -79,20 +79,43 @@ echo "图片文件已移动到 $VIDEO_DIR/$ROOM_NAME/input"
 # 重命名图片文件
 python rename_images.py "$VIDEO_DIR/$ROOM_NAME/input"
 
-# # 检查图片数量，如果超过200张则提取奇数图片
-# image_count=$(find "$VIDEO_DIR/$ROOM_NAME/input" -name "*.jpg" -o -name "*.png" -o -name "*.jpeg" | wc -l)
-# echo "当前图片数量: $image_count"
+# 检查图片数量，如果超过200张则提取奇数图片
+image_count=$(find "$VIDEO_DIR/$ROOM_NAME/input" -name "*.jpg" -o -name "*.png" -o -name "*.jpeg" | wc -l)
+echo "当前图片数量: $image_count"
 
-# if [ $image_count -gt 200 ]; then
-#     echo "图片数量超过200张，正在提取奇数图片..."
-#     python extract_odd_images.py "$VIDEO_DIR/$ROOM_NAME/input" "$VIDEO_DIR/$ROOM_NAME/even"
+if [ $image_count -gt 200 ]; then
+    echo "图片数量超过200张，正在提取奇数图片..."
+    python extract_odd_images.py "$VIDEO_DIR/$ROOM_NAME/input" -o "$VIDEO_DIR/$ROOM_NAME/save"
     
-#     # 重新统计图片数量
-#     new_image_count=$(find "$VIDEO_DIR/$ROOM_NAME/input" -name "*.jpg" -o -name "*.png" -o -name "*.jpeg" | wc -l)
-#     echo "提取奇数图片后的数量: $new_image_count"
-# else
-#     echo "图片数量未超过200张，无需过滤"
-# fi
+    # 重新统计图片数量
+    new_image_count=$(find "$VIDEO_DIR/$ROOM_NAME/input" -name "*.jpg" -o -name "*.png" -o -name "*.jpeg" | wc -l)
+    echo "提取奇数图片后的数量: $new_image_count"
+else
+    echo "图片数量未超过200张，无需过滤"
+fi
+
+# 清理目录：删除除input和save目录外的其他目录和文件
+echo "正在清理$ROOM_NAME目录..."
+if [ -d "$VIDEO_DIR/$ROOM_NAME" ]; then
+    cd "$VIDEO_DIR/$ROOM_NAME"
+    
+    # 遍历当前目录下的所有文件和目录
+    for item in *; do
+        if [ -e "$item" ]; then
+            # 保留input和save目录，删除其他所有内容
+            if [ "$item" != "input" ] && [ "$item" != "save" ]; then
+                echo "删除: $item"
+                rm -rf "$item"
+            else
+                echo "保留: $item"
+            fi
+        fi
+    done
+    
+    echo "目录清理完成！"
+else
+    echo "警告：目录 $VIDEO_DIR/$ROOM_NAME 不存在"
+fi
 
 # 执行Python脚本
 echo "正在执行Python转换脚本..."
