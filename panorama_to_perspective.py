@@ -116,11 +116,11 @@ class PanoramaToPersp:
         
         width, height = img_size
         
-        # 定义视角参数
-        # 水平方向：每30度一个视角，共12个
-        horizontal_angles = list(range(0, 360, 30))
-        # 垂直方向：-30度（向下）、0度（水平）、30度（向上）
-        vertical_angles = [-30, 0, 30]
+        # 定义视角参数 - 生成108张图片
+        # 水平方向：每10度一个视角，共36个
+        horizontal_angles = list(range(0, 360, 10))
+        # 垂直方向：-30度、-15度、0度（水平）
+        vertical_angles = [-30, -15, 0]
         
         view_count = 0
         
@@ -169,11 +169,11 @@ class PanoramaToPersp:
         
         width, height = img_size
         
-        # 生成多个视角的透视图像
-        # 水平方向：每30度一个视角，共12个
-        horizontal_angles = list(range(0, 360, 30))
-        # 垂直方向：-30度（向下）、0度（水平）、30度（向上）
-        vertical_angles = [-30, 0, 30]
+        # 生成多个视角的透视图像 - 生成108张图片
+        # 水平方向：每10度一个视角，共36个
+        horizontal_angles = list(range(0, 360, 15))
+        # 垂直方向：-30度、-15度、0度（水平）
+        vertical_angles = [-60, -30, 0, 30, 60]
         
         view_count = 0
         current_counter = start_counter
